@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zay Shop - Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 25mm 20mm 25mm 20mm;
+    @top-left { content: "Zay Shop"; font-family: 'Times New Roman', serif; font-size: 11pt; }
+    @top-right { content: "226370316019"; font-family: 'Times New Roman', serif; font-size: 11pt; }
+    @bottom-left { content: "NGPP(IT)"; font-family: 'Times New Roman', serif; font-size: 11pt; }
+    @bottom-right { content: counter(page); font-family: 'Times New Roman', serif; font-size: 11pt; }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.55;
+    color: #000;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Manual page header/footer (since browser print headers vary) */
+  .page {
+    position: relative;
+    page-break-after: always;
+    padding: 18mm 0 18mm 0;
+    min-height: 247mm;
+  }
+  .page:last-of-type { page-break-after: auto; }
+
+  .page-header {
+    position: running(header);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11pt;
+    border-bottom: none;
+    padding-bottom: 6px;
+  }
+
+  .hdr {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11pt;
+    margin-bottom: 14px;
+  }
+  .ftr {
+    border-top: 2px solid #2E86C1;
+    margin-top: 24px;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11pt;
+  }
+
+  h1.chapter {
+    text-align: center;
+    color: #1B4F72;
+    text-decoration: underline;
+    font-size: 18pt;
+    margin: 18px 0 18px 0;
+  }
+  h2 {
+    color: #1F618D;
+    font-size: 14pt;
+    margin: 18px 0 8px 0;
+  }
+  h3 {
+    color: #1F618D;
+    font-size: 13pt;
+    margin: 14px 0 6px 0;
+  }
+  h4 {
+    font-size: 12.5pt;
+    margin: 10px 0 4px 0;
+    color: #000;
+  }
+  p { text-align: justify; margin: 6px 0; }
+  ul, ol { margin: 4px 0 8px 22px; }
+  li { margin: 3px 0; text-align: justify; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0;
+    font-size: 11pt;
+  }
+  table.plain td, table.plain th { border: 1px solid #5DADE2; padding: 6px 8px; }
+  table.plain th {
+    background: #2874A6;
+    color: #fff;
+    text-align: center;
+  }
+  table.plain td { background: #EAF2F8; }
+
+  .figure {
+    text-align: center;
+    margin: 14px 0;
+  }
+  .figure-caption {
+    font-weight: bold;
+    font-size: 11pt;
+    margin-top: 6px;
+  }
+
+  .toc { margin-top: 30px; }
+  .toc table { width: 90%; margin: 0 auto; }
+  .toc td { padding: 4px 6px; }
+
+  .cover {
+    height: 247mm;
+    text-align: center;
+    padding: 60px 30px;
+    page-break-after: always;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    color: #1B4F72;
+    margin-top: 80px;
+  }
+  .cover h2 {
+    font-size: 18pt;
+    color: #2874A6;
+    margin: 30px 0;
+  }
+  .cover .info {
+    margin-top: 60px;
+    font-size: 14pt;
+    line-height: 1.9;
+  }
+
+  .small { font-size: 10.5pt; }
+
+  .placeholder {
+    border: 2px dashed #2874A6;
+    background: #F4F6F7;
+    color: #555;
+    padding: 30px;
+    text-align: center;
+    font-style: italic;
+    margin: 14px auto;
+    width: 80%;
+  }
+
+  svg { display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<!-- ============== COVER PAGE ============== -->
+<div class="cover">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+  <h1>ZAY SHOP</h1>
+  <h2>An Online E-Commerce Website</h2>
+  <p style="font-size:13pt; margin-top:30px;"><b>A Project Report Submitted in Partial Fulfilment<br>
+  for the Award of the Degree</b></p>
+  <div class="info">
+    <p><b>Submitted By:</b><br>
+    Enrollment No: 226370316019</p>
+    <p><b>Department of Information Technology</b><br>
+    NGPP (IT)</p>
+    <p><b>Academic Year: 2024 - 2025</b></p>
+  </div>
+  <div class="ftr"><span>NGPP(IT)</span><span>i</span></div>
+</div>
+
+<!-- ============== CHAPTER 1 ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">1. INTRODUCTION</h1>
+
+  <h2>1.1 Project Summary</h2>
+  <p>Zay Shop is a comprehensive web-based e-commerce application designed to streamline the
+  online buying and selling experience for both customers and administrators. The platform is
+  built using PHP, HTML, CSS, JavaScript, and MySQL, providing a complete solution that
+  combines an attractive customer-facing storefront with a powerful administrative back office.
+  Customers can browse a wide range of products organized by categories, view detailed product
+  information with high-quality images and pricing, add items to a shopping cart, register and
+  log in to their personal account, and place orders that are tracked from confirmation through
+  payment and delivery.</p>
+
+  <p>On the administrative side, the platform provides a feature-rich dashboard that gives the
+  store owner full control over the business. The admin can manage item types (categories) and
+  the item master (products), upload product images, update prices and stock quantities, view
+  and process incoming orders, generate sales reports, monitor visitor statistics, view contact
+  messages from customers, and manage the registered user list. The system uses session-based
+  authentication for both customers and administrators, ensuring that protected areas of the
+  application are accessible only to authorized users.</p>
+
+  <p>Zay Shop is designed to be fully responsive and aesthetically modern, adapting seamlessly
+  to desktop, tablet, and mobile screens. Its integration with a structured MySQL database
+  supports reliable data storage and rapid retrieval of products, orders, and user records,
+  enhancing performance and scalability. The modular architecture of the project makes it easy
+  to extend the platform in the future with features such as live shipment tracking, a wallet
+  system, customer reviews, multi-vendor support, or integration with third-party payment
+  gateways and logistics partners — positioning Zay Shop as a future-ready e-commerce
+  solution suitable for small to medium-sized online businesses.</p>
+
+  <h2>1.2 Purpose</h2>
+  <p>The purpose of the Zay Shop project is to provide a complete, functional, and easy-to-use
+  online shopping platform that digitizes the traditional retail experience. It is intended to
+  enable a business to sell products online, reach more customers, and manage all aspects of the
+  store — products, categories, orders, payments, and customer communication — from a single
+  centralized control panel. Designed primarily for small to medium-sized retail businesses, the
+  platform serves both as a customer-facing online store and as a back-office management
+  system, eliminating the need for two separate applications and reducing operational overhead.</p>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>1</span></div>
+</div>
+
+<!-- ============== CHAPTER 1 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h2>1.3 Scope</h2>
+  <p>The Zay Shop project is a complete web application for managing the online presence of a
+  retail business. It includes a customer-facing front-end website to display products by
+  category, view product details, register and log in, manage a shopping cart, place and track
+  orders, complete payment, and contact the store. The back-end, built in PHP, supports
+  customer authentication, an admin dashboard, product and category CRUD operations, order
+  processing, sales reporting, contact message management, and visitor tracking. A MySQL
+  database powers all dynamic features such as user registration, item master, item types, order
+  master, order items, contact messages, and visitor logs. Overall, Zay Shop serves both
+  customers and administrators with visual, functional, and data-driven tools.</p>
+
+  <h2>1.4 Report Outline</h2>
+
+  <h3>Chapter 1: Introduction</h3>
+  <p>This chapter presents the project's overview and introduction. It outlines the goals of the
+  Zay Shop e-commerce system and highlights its relevance in modern online retail. It also
+  touches on the expected future enhancements of the application.</p>
+
+  <h3>Chapter 2: Literature Review</h3>
+  <p>This chapter contains an overview of existing e-commerce platforms and discusses the
+  technologies, frameworks, and prior research that support the development of Zay Shop.</p>
+
+  <h3>Chapter 3: Project Management</h3>
+  <p>This chapter explains the Software Development Life Cycle (SDLC) model chosen for the
+  project. It outlines the project schedule and the incremental development strategy followed.</p>
+
+  <h3>Chapter 4: System Requirements Specification</h3>
+  <p>This section details the hardware and software requirements of the system and defines
+  user roles, system constraints, and performance expectations.</p>
+
+  <h3>Chapter 5: System Analysis</h3>
+  <p>The chapter provides a feasibility analysis covering technical, operational, economic, and
+  schedule viability. It includes use-case, ER, activity, and data-flow diagrams that describe
+  how each component of the system operates.</p>
+
+  <h3>Chapter 6: System Design</h3>
+  <p>This chapter contains the design and architecture of Zay Shop. It covers the database
+  schema, table structures, and modular design components used in the system.</p>
+
+  <h3>Chapter 7: Implementation</h3>
+  <p>This chapter explains how the application was built using PHP, HTML, CSS, JavaScript,
+  and MySQL, along with screenshots of the key modules.</p>
+
+  <h3>Chapter 8: Testing</h3>
+  <p>This chapter documents the system testing process, including levels of testing, types of
+  testing performed, and the test cases with their expected vs actual results.</p>
+
+  <h3>Chapter 9: Conclusion and Future Work</h3>
+  <p>The final chapter summarizes the achievements of the Zay Shop project and suggests
+  possible future development areas such as live order tracking, multi-vendor support, mobile
+  application development, and AI-based product recommendation.</p>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>2</span></div>
+</div>
+
+<!-- ============== CHAPTER 2 ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">2. LITERATURE REVIEW</h1>
+
+  <h2>2.1 Existing System Overview</h2>
+  <p>The existing system for Zay Shop represents a modern web-based e-commerce platform.
+  It utilizes a blend of HTML5, CSS3, Bootstrap, and JavaScript for the front-end, PHP for
+  server-side scripting, and MySQL for back-end database operations. The platform handles
+  both the customer-facing storefront — including product browsing, cart management, and
+  checkout — and the administrative back-end — including product, category, and order
+  management.</p>
+
+  <h3>&#9656; Core Functionalities in the Existing System</h3>
+  <p>From an architectural and operational point of view, the current system offers the
+  following:</p>
+
+  <ol>
+    <li><b>User Authentication &amp; Session Management</b>
+      <ul>
+        <li><i>login-register.php</i> handles customer login and sign-up.</li>
+        <li><i>admin/admin/login.php</i> provides a separate login for the administrator.</li>
+        <li><i>session.php</i> and <i>user_auth.php</i> manage session validation and protection
+        of restricted pages such as cart, checkout, and account.</li>
+        <li>A <i>change_password.php</i> module allows registered users to update their
+        credentials.</li>
+      </ul>
+    </li>
+    <li><b>Customer Storefront</b>
+      <ul>
+        <li><i>index.php</i> is the home page that lists active categories and featured
+        products.</li>
+        <li><i>shop.html</i>, <i>book.php</i>, and <i>book_detail.php</i> show the products and
+        product detail pages.</li>
+        <li><i>add_to_cart.php</i>, <i>cart.php</i>, <i>update_cart.php</i>, and
+        <i>remove_from_cart.php</i> manage the shopping cart.</li>
+        <li><i>checkout.php</i>, <i>place_order.php</i>, and <i>payment.php</i> handle the
+        complete order placement and payment flow.</li>
+        <li><i>my_account.php</i> and <i>view_order.php</i> let customers view their personal
+        details and previous orders.</li>
+      </ul>
+    </li>
+    <li><b>Admin Dashboard</b>
+      <ul>
+        <li><i>dashboard.php</i> displays the total number of orders, sales amount, registered
+        users, and unread contact messages, along with a monthly sales chart.</li>
+        <li><i>item_type.php</i>, <i>add.php</i>, <i>edit.php</i>, and <i>delete.php</i> manage
+        product categories.</li>
+        <li><i>item_master.php</i>, <i>add_item.php</i>, <i>edit_item.php</i>, and
+        <i>delete_item.php</i> implement full CRUD on products.</li>
+        <li><i>order_list.php</i>, <i>order_master.php</i>, <i>fetch_order.php</i>,
+        <i>view_order.php</i>, and <i>accept_order.php</i> handle order processing.</li>
+        <li><i>sales_report.php</i> generates sales analytics; <i>visitors.php</i> tracks
+        visitor statistics; <i>admin_view_messages.php</i> displays contact form messages.</li>
+      </ul>
+    </li>
+    <li><b>Database Structure</b>
+      <ul>
+        <li>The <i>e_commerce</i> MySQL database is structured with the following key tables:
+          <i>admin</i>, <i>user_registration</i>, <i>item_type</i>, <i>item_master</i>,
+          <i>order_master</i>, <i>order_master_item</i>, <i>contact_messages</i>, and
+          <i>visitors</i>.</li>
+        <li>Relational links between these tables support category-product, user-order, and
+        order-item filtering and reporting.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>3</span></div>
+</div>
+
+<!-- ============== CHAPTER 2 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h3>&#9656; Existing System &ndash; Literature Context</h3>
+  <p>This system aligns with many foundational studies and implementations in the domain of
+  small to medium-scale e-commerce systems:</p>
+  <ul>
+    <li><b>User Role Management:</b> Modern e-commerce systems distinguish between
+    administrators, registered customers, and guest users for access control (Sharma et al.,
+    2018). Zay Shop mirrors this with separate login files and session-based access to admin
+    panels.</li>
+    <li><b>CRUD Operations:</b> Most online stores implement CRUD functionalities for content
+    management (Zhang &amp; Lee, 2019). The presence of <i>add_item.php</i>,
+    <i>edit_item.php</i>, <i>delete_item.php</i>, and equivalents for categories follows this
+    structure.</li>
+    <li><b>Cart and Checkout Workflow:</b> Standard e-commerce literature (Patel &amp; Kumar,
+    2020) describes the cart-checkout-payment flow as the heart of any storefront. Zay Shop
+    implements this end-to-end through session-based cart, address capture at checkout, and
+    payment confirmation.</li>
+    <li><b>Database Design:</b> A normalised schema with relationships between users, products,
+    categories, and orders is standard practice (Tan &amp; Wu, 2020), and this is reflected in
+    the <i>e_commerce</i> database with separate <i>order_master</i> and
+    <i>order_master_item</i> tables.</li>
+    <li><b>Design and Responsiveness:</b> The use of Bootstrap CSS ensures mobile compatibility
+    and responsive layouts, which is crucial for public-facing e-commerce platforms (Nguyen et
+    al., 2021).</li>
+  </ul>
+
+  <h2>2.2 Limitations in the Existing System</h2>
+  <p>Despite covering the basic needs of an e-commerce platform, the current implementation
+  has scope for improvement in the following areas:</p>
+  <ul>
+    <li>Advanced security mechanisms such as fully hashed passwords, prepared statements
+    everywhere to prevent SQL injection, and CSRF tokens.</li>
+    <li>Real-time payment gateway integration with services such as Razorpay, Stripe, or PayPal
+    instead of a simulated payment confirmation.</li>
+    <li>Live order tracking and shipment status updates from a delivery partner API.</li>
+    <li>Customer review and rating system tied to each product.</li>
+    <li>Modern UI/UX components such as AJAX-driven cart updates, instant search, and
+    auto-complete.</li>
+    <li>Email/SMS notification on order confirmation and dispatch.</li>
+  </ul>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>4</span></div>
+</div>
+
+<!-- ============== CHAPTER 3 ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">3. PROJECT MANAGEMENT</h1>
+
+  <h2>3.1 Project Planning and Scheduling</h2>
+  <h3>&#9656; Project Development Approach:</h3>
+
+  <div class="figure">
+    <svg width="450" height="260" viewBox="0 0 450 260" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="448" height="258" fill="#fff" stroke="#566573" stroke-width="1"/>
+      <text x="225" y="30" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#117A65">INCREMENTAL MODEL</text>
+      <rect x="20"  y="55"  width="120" height="34" fill="#48C9B0" stroke="#117864"/>
+      <text x="80"  y="77"  text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">Requirement Analysis</text>
+      <rect x="60"  y="95"  width="120" height="34" fill="#52BE80" stroke="#1D8348"/>
+      <text x="120" y="117" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">System Design</text>
+      <rect x="115" y="135" width="120" height="34" fill="#58D68D" stroke="#1E8449"/>
+      <text x="175" y="157" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">Implementation</text>
+      <rect x="180" y="175" width="120" height="34" fill="#5499C7" stroke="#1F618D"/>
+      <text x="240" y="197" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">Deployment</text>
+      <rect x="240" y="215" width="120" height="34" fill="#2874A6" stroke="#1A5276"/>
+      <text x="300" y="237" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">Maintenance</text>
+      <line x1="80"  y1="89"  x2="80"  y2="135" stroke="#566573" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="120" y1="129" x2="120" y2="175" stroke="#566573" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="175" y1="169" x2="175" y2="215" stroke="#566573" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="240" y1="209" x2="240" y2="255" stroke="#566573" stroke-width="1.5" marker-end="url(#arr)"/>
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="#566573"/>
+        </marker>
+      </defs>
+    </svg>
+    <div class="figure-caption">Figure 3.1: Project Development</div>
+  </div>
+
+  <p>The project is being developed using the <b>Incremental Model</b>, which means the
+  system is built and enhanced in a series of logically structured phases or increments. With
+  each increment, core functionalities are added or improved, ensuring progressive development
+  aligned with real-world online retail requirements.</p>
+
+  <p>The primary objective of the <b>first increment</b> is to establish the basic product
+  catalogue and authentication system, allowing customers to register, log in, and browse
+  products grouped by category. This foundational module includes user login, item type and
+  item master management, and the public storefront, forming the core of the application.</p>
+
+  <p>After successful testing and validation, the <b>second increment</b> introduces the
+  shopping cart, checkout, and order management. This includes adding items to cart, updating
+  quantity, removing items, capturing the shipping address, simulating payment, and generating
+  an order record with line items in the database.</p>
+
+  <p>The <b>third increment</b> adds the administrative reporting and analytics layer — the
+  dashboard, sales report, visitor tracking, contact-message inbox, and customer order history —
+  giving the business owner a complete operational view of the store.</p>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>5</span></div>
+</div>
+
+<!-- ============== CHAPTER 3 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h2>3.2 Project Plan</h2>
+  <table class="plain">
+    <tr><th>ID</th><th>Task Name</th><th>Start Date</th><th>End Date</th><th>Duration</th></tr>
+    <tr><td>1</td><td>Problem Identification</td><td>05-01-2024</td><td>15-01-2024</td><td>11 days</td></tr>
+    <tr><td>2</td><td>Requirement Gathering</td><td>16-01-2024</td><td>26-01-2024</td><td>11 days</td></tr>
+    <tr><td>3</td><td>Requirement Analysis</td><td>27-01-2024</td><td>07-02-2024</td><td>12 days</td></tr>
+    <tr><td>4</td><td>SRS &amp; Feasibility Study</td><td>08-02-2024</td><td>18-02-2024</td><td>11 days</td></tr>
+    <tr><td>5</td><td>Design</td><td>19-02-2024</td><td>05-03-2024</td><td>15 days</td></tr>
+    <tr><td>6</td><td>Coding</td><td>06-03-2024</td><td>05-04-2024</td><td>31 days</td></tr>
+    <tr><td>7</td><td>Testing</td><td>06-04-2024</td><td>11-04-2024</td><td>6 days</td></tr>
+    <tr><td>8</td><td>Documentation</td><td>12-04-2024</td><td>24-04-2024</td><td>13 days</td></tr>
+  </table>
+  <div class="figure-caption" style="text-align:center;">Table 3.1: Project Plan</div>
+
+  <h2>3.3 Schedule Representation</h2>
+  <div class="figure">
+    <svg width="500" height="280" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="498" height="278" fill="#fff" stroke="#566573" stroke-width="1"/>
+      <text x="250" y="22" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Gantt Chart &ndash; Zay Shop Project</text>
+
+      <!-- y-axis labels -->
+      <text x="155" y="60"  text-anchor="end" font-family="Arial" font-size="10">Requirement Analysis</text>
+      <text x="155" y="90"  text-anchor="end" font-family="Arial" font-size="10">Storefront &amp; Auth Module</text>
+      <text x="155" y="120" text-anchor="end" font-family="Arial" font-size="10">Cart &amp; Checkout Module</text>
+      <text x="155" y="150" text-anchor="end" font-family="Arial" font-size="10">Admin Dashboard Module</text>
+      <text x="155" y="180" text-anchor="end" font-family="Arial" font-size="10">Reports &amp; Analytics</text>
+      <text x="155" y="210" text-anchor="end" font-family="Arial" font-size="10">Testing &amp; Documentation</text>
+
+      <!-- timeline axis -->
+      <line x1="160" y1="225" x2="490" y2="225" stroke="#000" stroke-width="1"/>
+      <g font-family="Arial" font-size="9">
+        <text x="170" y="240">Jan 02</text>
+        <text x="220" y="240">Jan 16</text>
+        <text x="270" y="240">Jan 30</text>
+        <text x="320" y="240">Feb 13</text>
+        <text x="370" y="240">Feb 27</text>
+        <text x="420" y="240">Mar 13</text>
+        <text x="465" y="240">Mar 27</text>
+      </g>
+      <text x="325" y="265" text-anchor="middle" font-family="Arial" font-size="10">Timeline</text>
+
+      <!-- bars -->
+      <rect x="160" y="50"  width="40"  height="14" fill="#85C1E9" stroke="#21618C"/>
+      <rect x="200" y="80"  width="80"  height="14" fill="#85C1E9" stroke="#21618C"/>
+      <rect x="280" y="110" width="70"  height="14" fill="#85C1E9" stroke="#21618C"/>
+      <rect x="350" y="140" width="60"  height="14" fill="#85C1E9" stroke="#21618C"/>
+      <rect x="370" y="170" width="60"  height="14" fill="#85C1E9" stroke="#21618C"/>
+      <rect x="430" y="200" width="55"  height="14" fill="#85C1E9" stroke="#21618C"/>
+    </svg>
+    <div class="figure-caption">Figure 3.2: Scheduling</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>6</span></div>
+</div>
+
+<!-- ============== CHAPTER 4 ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">4. SYSTEM REQUIREMENTS SPECIFICATION</h1>
+
+  <h2>4.1 User Characteristics</h2>
+
+  <h3>&#9656; Admin</h3>
+  <ul>
+    <li><b>Role:</b> Full control over the e-commerce platform.</li>
+    <li><b>Responsibilities:</b>
+      <ul>
+        <li>Manage product categories (item types) and products (item master).</li>
+        <li>View and process customer orders.</li>
+        <li>Generate and view sales reports.</li>
+        <li>View registered users and contact messages.</li>
+        <li>Track website visitors.</li>
+      </ul>
+    </li>
+    <li><b>Technical Proficiency:</b> Moderate to high (familiar with desktop and web
+    applications).</li>
+    <li><b>Authorization Level:</b> Full access to all back-office modules.</li>
+    <li><b>Activities:</b>
+      <ul>
+        <li>System setup and configuration.</li>
+        <li>Regular monitoring of orders and sales.</li>
+        <li>Business decision-making based on data insights.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>&#9656; Customer (Registered User)</h3>
+  <ul>
+    <li><b>Role:</b> End-user who browses, orders, and pays for products.</li>
+    <li><b>Responsibilities:</b>
+      <ul>
+        <li>Register and log in to the website.</li>
+        <li>Browse products by category and view product detail pages.</li>
+        <li>Add products to cart, update quantity, and remove items.</li>
+        <li>Place orders and complete payment.</li>
+        <li>View previous orders and account details.</li>
+      </ul>
+    </li>
+    <li><b>Technical Proficiency:</b> Basic to moderate.</li>
+    <li><b>Authorization Level:</b> Limited to customer-facing modules and own data.</li>
+  </ul>
+
+  <h3>&#9656; Guest Visitor</h3>
+  <ul>
+    <li><b>Role:</b> Unregistered visitor exploring the storefront.</li>
+    <li><b>Responsibilities:</b>
+      <ul>
+        <li>Browse the home page, about page, products, and product details.</li>
+        <li>Send an enquiry through the contact form.</li>
+      </ul>
+    </li>
+    <li><b>Authorization Level:</b> View-only access &mdash; cannot place an order without
+    registering.</li>
+  </ul>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>7</span></div>
+</div>
+
+<!-- ============== CHAPTER 4 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h2>4.2 Hardware and Software Requirements</h2>
+
+  <h3>&#10070; Hardware</h3>
+  <p>
+    <b>Processor:</b> Intel Core i5 (10<sup>th</sup> Gen) or higher<br>
+    <b>RAM:</b> 8 GB minimum<br>
+    <b>Hard Disk:</b> 500 GB HDD or 256 GB SSD<br>
+    <b>Network:</b> Wi-Fi / LAN for online connectivity
+  </p>
+
+  <h3>&#10070; Software</h3>
+  <p>
+    <b>Front-end tools:</b> HTML5, CSS3, Bootstrap 5, JavaScript<br>
+    <b>Back-end:</b> PHP 7.4+ &amp; MySQL (MariaDB)<br>
+    <b>Server:</b> Apache (XAMPP)<br>
+    <b>IDE / Designing tool:</b> Visual Studio Code<br>
+    <b>Browser:</b> Google Chrome / Microsoft Edge / Mozilla Firefox<br>
+    <b>Operating System:</b> Microsoft Windows 10 / 11
+  </p>
+
+  <h2>4.3 User Requirement</h2>
+  <p>
+    Laptop / PC with a modern web browser and an active internet connection. For local
+    development and testing, the XAMPP server stack (Apache + MySQL + PHP) is used to host
+    the application on the developer&rsquo;s machine.
+  </p>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>8</span></div>
+</div>
+
+<!-- ============== CHAPTER 5 ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">5. SYSTEM ANALYSIS</h1>
+
+  <h2>5.1 Feasibility Study</h2>
+  <p>A feasibility study is essential to determine whether the proposed Zay Shop e-commerce
+  system can be successfully developed, implemented, and maintained. It evaluates the system
+  from multiple perspectives to ensure practicality, sustainability, and alignment with business
+  goals.</p>
+
+  <h3>Technical Feasibility</h3>
+  <p>The project is technically feasible due to the availability of stable and widely used
+  technologies such as PHP, MySQL, HTML/CSS/JavaScript, and Bootstrap. These tools offer
+  high compatibility across operating systems and browsers and do not require expensive
+  infrastructure. The system architecture is modular &mdash; the front-end, the admin panel, and
+  the database are clearly separated &mdash; allowing ease of development and maintenance.
+  Since all selected technologies are open-source and widely supported, technical risks are
+  minimal.</p>
+
+  <h3>Economic Feasibility</h3>
+  <p>From an economic perspective, the system is cost-effective and sustainable. All tools and
+  frameworks used (PHP, MySQL, Bootstrap, XAMPP, Visual Studio Code) are free and
+  open-source. There is no licensing or subscription cost. The solution automates product
+  management, order processing, and reporting, which reduces manual errors, saves time, and
+  increases efficiency &mdash; translating into better revenue and reduced operational cost for
+  the business.</p>
+
+  <h3>Operational Feasibility</h3>
+  <p>Operational feasibility examines whether the system can be used effectively by the
+  intended users &mdash; the administrator and the customers. The system provides a clean and
+  intuitive interface, making it easy for the admin to manage products and orders with minimal
+  training, and making it easy for customers to find products and complete purchases. It aligns
+  with typical e-commerce workflows, ensuring smooth integration into daily business
+  operations.</p>
+
+  <h3>Schedule Feasibility</h3>
+  <p>A detailed project plan and Gantt chart demonstrate that the project is deliverable within
+  a realistic time frame. Development is structured using the incremental model, enabling
+  delivery of core modules (storefront, cart, admin) early in the cycle. Buffer time is included
+  for testing and refinement. Therefore the schedule is feasible and the deadlines are
+  achievable.</p>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>9</span></div>
+</div>
+
+<!-- ============== CHAPTER 5 - Use Case ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h2>5.2 Functions of System</h2>
+  <h3>&#10070; Use Case Diagram</h3>
+
+  <div class="figure">
+    <svg width="520" height="540" viewBox="0 0 520 540" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="20" width="480" height="500" fill="#fff" stroke="#1F618D" stroke-width="2"/>
+      <!-- Customer actor -->
+      <circle cx="60" cy="120" r="14" fill="none" stroke="#000" stroke-width="2"/>
+      <line x1="60" y1="134" x2="60" y2="180" stroke="#000" stroke-width="2"/>
+      <line x1="60" y1="150" x2="40" y2="170" stroke="#000" stroke-width="2"/>
+      <line x1="60" y1="150" x2="80" y2="170" stroke="#000" stroke-width="2"/>
+      <line x1="60" y1="180" x2="40" y2="210" stroke="#000" stroke-width="2"/>
+      <line x1="60" y1="180" x2="80" y2="210" stroke="#000" stroke-width="2"/>
+      <text x="60" y="232" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">CUSTOMER</text>
+
+      <!-- Admin actor -->
+      <circle cx="460" cy="120" r="14" fill="none" stroke="#000" stroke-width="2"/>
+      <line x1="460" y1="134" x2="460" y2="180" stroke="#000" stroke-width="2"/>
+      <line x1="460" y1="150" x2="440" y2="170" stroke="#000" stroke-width="2"/>
+      <line x1="460" y1="150" x2="480" y2="170" stroke="#000" stroke-width="2"/>
+      <line x1="460" y1="180" x2="440" y2="210" stroke="#000" stroke-width="2"/>
+      <line x1="460" y1="180" x2="480" y2="210" stroke="#000" stroke-width="2"/>
+      <text x="460" y="232" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">ADMIN</text>
+
+      <!-- Use case ellipses -->
+      <ellipse cx="260" cy="80"  rx="90" ry="22" fill="#AED6F1" stroke="#1F618D" stroke-width="1.5"/>
+      <text x="260" y="85" text-anchor="middle" font-family="Arial" font-size="12">Register / Login</text>
+
+      <ellipse cx="260" cy="135" rx="90" ry="22" fill="#AED6F1" stroke="#1F618D" stroke-width="1.5"/>
+      <text x="260" y="140" text-anchor="middle" font-family="Arial" font-size="12">Browse Products</text>
+
+      <ellipse cx="260" cy="190" rx="90" ry="22" fill="#AED6F1" stroke="#1F618D" stroke-width="1.5"/>
+      <text x="260" y="195" text-anchor="middle" font-family="Arial" font-size="12">Manage Cart</text>
+
+      <ellipse cx="260" cy="245" rx="90" ry="22" fill="#AED6F1" stroke="#1F618D" stroke-width="1.5"/>
+      <text x="260" y="250" text-anchor="middle" font-family="Arial" font-size="12">Place Order</text>
+
+      <ellipse cx="260" cy="300" rx="90" ry="22" fill="#AED6F1" stroke="#1F618D" stroke-width="1.5"/>
+      <text x="260" y="305" text-anchor="middle" font-family="Arial" font-size="12">Make Payment</text>
+
+      <ellipse cx="260" cy="355" rx="90" ry="22" fill="#AED6F1" stroke="#1F618D" stroke-width="1.5"/>
+      <text x="260" y="360" text-anchor="middle" font-family="Arial" font-size="12">Manage Categories</text>
+
+      <ellipse cx="260" cy="410" rx="90" ry="22" fill="#AED6F1" stroke="#1F618D" stroke-width="1.5"/>
+      <text x="260" y="415" text-anchor="middle" font-family="Arial" font-size="12">Manage Products</text>
+
+      <ellipse cx="260" cy="465" rx="90" ry="22" fill="#AED6F1" stroke="#1F618D" stroke-width="1.5"/>
+      <text x="260" y="470" text-anchor="middle" font-family="Arial" font-size="12">View Sales Report</text>
+
+      <!-- Customer associations -->
+      <line x1="80"  y1="160" x2="170" y2="80"  stroke="#000"/>
+      <line x1="80"  y1="160" x2="170" y2="135" stroke="#000"/>
+      <line x1="80"  y1="160" x2="170" y2="190" stroke="#000"/>
+      <line x1="80"  y1="160" x2="170" y2="245" stroke="#000"/>
+      <line x1="80"  y1="160" x2="170" y2="300" stroke="#000"/>
+
+      <!-- Admin associations -->
+      <line x1="440" y1="160" x2="350" y2="80"  stroke="#000"/>
+      <line x1="440" y1="160" x2="350" y2="355" stroke="#000"/>
+      <line x1="440" y1="160" x2="350" y2="410" stroke="#000"/>
+      <line x1="440" y1="160" x2="350" y2="465" stroke="#000"/>
+    </svg>
+    <div class="figure-caption">Figure 5.1: Use Case Diagram</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>10</span></div>
+</div>
+
+<!-- ============== CHAPTER 5 - ER Diagram ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h3>&#10070; ER Diagram</h3>
+
+  <div class="figure">
+    <svg width="540" height="600" viewBox="0 0 540 600" xmlns="http://www.w3.org/2000/svg">
+      <!-- USER entity -->
+      <rect x="40" y="220" width="120" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+      <text x="100" y="245" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">User</text>
+      <ellipse cx="100" cy="60"  rx="55" ry="20" fill="#fff" stroke="#000"/>
+      <text x="100" y="65" text-anchor="middle" font-family="Arial" font-size="11">User_ID</text>
+      <ellipse cx="100" cy="100" rx="55" ry="20" fill="#fff" stroke="#000"/>
+      <text x="100" y="105" text-anchor="middle" font-family="Arial" font-size="11">Name</text>
+      <ellipse cx="100" cy="140" rx="55" ry="20" fill="#fff" stroke="#000"/>
+      <text x="100" y="145" text-anchor="middle" font-family="Arial" font-size="11">Email</text>
+      <ellipse cx="100" cy="180" rx="55" ry="20" fill="#fff" stroke="#000"/>
+      <text x="100" y="185" text-anchor="middle" font-family="Arial" font-size="11">Password</text>
+      <line x1="100" y1="80"  x2="100" y2="220" stroke="#000"/>
+
+      <!-- Places relationship -->
+      <polygon points="240,240 290,215 340,240 290,265" fill="#fff" stroke="#000"/>
+      <text x="290" y="245" text-anchor="middle" font-family="Arial" font-size="11">places</text>
+      <line x1="160" y1="240" x2="240" y2="240" stroke="#000"/>
+
+      <!-- Order entity -->
+      <rect x="370" y="220" width="120" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+      <text x="430" y="245" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Order</text>
+      <line x1="340" y1="240" x2="370" y2="240" stroke="#000"/>
+      <ellipse cx="430" cy="290" rx="55" ry="20" fill="#fff" stroke="#000"/>
+      <text x="430" y="295" text-anchor="middle" font-family="Arial" font-size="11">Order_ID</text>
+      <ellipse cx="430" cy="330" rx="55" ry="20" fill="#fff" stroke="#000"/>
+      <text x="430" y="335" text-anchor="middle" font-family="Arial" font-size="11">Order_Date</text>
+      <ellipse cx="430" cy="370" rx="60" ry="20" fill="#fff" stroke="#000"/>
+      <text x="430" y="375" text-anchor="middle" font-family="Arial" font-size="11">Total_Amount</text>
+      <line x1="430" y1="260" x2="430" y2="350" stroke="#000"/>
+
+      <!-- Contains relationship -->
+      <polygon points="240,420 290,395 340,420 290,445" fill="#fff" stroke="#000"/>
+      <text x="290" y="425" text-anchor="middle" font-family="Arial" font-size="11">contains</text>
+      <line x1="290" y1="265" x2="290" y2="395" stroke="#000"/>
+
+      <!-- Item entity -->
+      <rect x="40" y="400" width="120" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+      <text x="100" y="425" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Item</text>
+      <line x1="160" y1="420" x2="240" y2="420" stroke="#000"/>
+      <ellipse cx="100" cy="475" rx="55" ry="20" fill="#fff" stroke="#000"/>
+      <text x="100" y="480" text-anchor="middle" font-family="Arial" font-size="11">Item_ID</text>
+      <ellipse cx="100" cy="515" rx="55" ry="20" fill="#fff" stroke="#000"/>
+      <text x="100" y="520" text-anchor="middle" font-family="Arial" font-size="11">Item_Name</text>
+      <ellipse cx="100" cy="555" rx="55" ry="20" fill="#fff" stroke="#000"/>
+      <text x="100" y="560" text-anchor="middle" font-family="Arial" font-size="11">Unit_Price</text>
+      <line x1="100" y1="440" x2="100" y2="535" stroke="#000"/>
+
+      <!-- Belongs-to relationship -->
+      <polygon points="370,420 420,395 470,420 420,445" fill="#fff" stroke="#000"/>
+      <text x="420" y="425" text-anchor="middle" font-family="Arial" font-size="11">belongs to</text>
+      <line x1="340" y1="420" x2="370" y2="420" stroke="#000"/>
+
+      <!-- Category entity -->
+      <rect x="370" y="490" width="120" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+      <text x="430" y="515" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Category</text>
+      <ellipse cx="430" cy="565" rx="60" ry="20" fill="#fff" stroke="#000"/>
+      <text x="430" y="570" text-anchor="middle" font-family="Arial" font-size="11">Category_Name</text>
+      <line x1="420" y1="445" x2="420" y2="490" stroke="#000"/>
+      <line x1="430" y1="530" x2="430" y2="545" stroke="#000"/>
+
+    </svg>
+    <div class="figure-caption">Figure 5.2: Entity Relationship Diagram</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>11</span></div>
+</div>
+
+<!-- ============== CHAPTER 5 - Activity Diagram ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h2>5.4 Activity Diagram</h2>
+
+  <div class="figure">
+    <svg width="500" height="640" viewBox="0 0 500 640" xmlns="http://www.w3.org/2000/svg">
+      <!-- Start -->
+      <circle cx="250" cy="35" r="22" fill="#5DADE2" stroke="#1F618D" stroke-width="2"/>
+      <text x="250" y="40" text-anchor="middle" font-family="Arial" font-size="12" fill="#fff" font-weight="bold">Start</text>
+      <line x1="250" y1="57" x2="250" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ah)"/>
+      <!-- Login -->
+      <rect x="180" y="80" width="140" height="34" fill="#5499C7" stroke="#1F618D" stroke-width="2"/>
+      <text x="250" y="102" text-anchor="middle" font-family="Arial" font-size="13" fill="#fff">Login / Register</text>
+      <line x1="250" y1="114" x2="250" y2="140" stroke="#000" stroke-width="2" marker-end="url(#ah)"/>
+      <!-- Decision -->
+      <polygon points="250,140 320,200 250,260 180,200" fill="#85C1E9" stroke="#1F618D" stroke-width="2"/>
+      <text x="250" y="195" text-anchor="middle" font-family="Arial" font-size="11">Authenticated?</text>
+      <text x="335" y="200" font-family="Arial" font-size="11">NO</text>
+      <line x1="320" y1="200" x2="380" y2="200" stroke="#000" stroke-width="2"/>
+      <line x1="380" y1="200" x2="380" y2="97" stroke="#000" stroke-width="2"/>
+      <line x1="380" y1="97" x2="320" y2="97" stroke="#000" stroke-width="2" marker-end="url(#ah)"/>
+      <text x="260" y="278" font-family="Arial" font-size="11">YES</text>
+
+      <!-- Branch -->
+      <line x1="250" y1="260" x2="250" y2="295" stroke="#000" stroke-width="2"/>
+      <line x1="60"  y1="295" x2="440" y2="295" stroke="#000" stroke-width="2"/>
+
+      <!-- Activity boxes -->
+      <rect x="20"  y="295" width="80" height="34" fill="#5499C7" stroke="#1F618D" stroke-width="2"/>
+      <text x="60"  y="317" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">Browse</text>
+      <rect x="115" y="295" width="80" height="34" fill="#5499C7" stroke="#1F618D" stroke-width="2"/>
+      <text x="155" y="317" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">Add to Cart</text>
+      <rect x="210" y="295" width="80" height="34" fill="#5499C7" stroke="#1F618D" stroke-width="2"/>
+      <text x="250" y="317" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">Checkout</text>
+      <rect x="305" y="295" width="80" height="34" fill="#5499C7" stroke="#1F618D" stroke-width="2"/>
+      <text x="345" y="317" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">Pay</text>
+      <rect x="400" y="295" width="80" height="34" fill="#5499C7" stroke="#1F618D" stroke-width="2"/>
+      <text x="440" y="317" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">View Order</text>
+
+      <line x1="60"  y1="295" x2="60"  y2="280" stroke="#000" stroke-width="2"/>
+      <line x1="155" y1="295" x2="155" y2="280" stroke="#000" stroke-width="2"/>
+      <line x1="250" y1="295" x2="250" y2="280" stroke="#000" stroke-width="2"/>
+      <line x1="345" y1="295" x2="345" y2="280" stroke="#000" stroke-width="2"/>
+      <line x1="440" y1="295" x2="440" y2="280" stroke="#000" stroke-width="2"/>
+
+      <!-- Merge -->
+      <line x1="60"  y1="329" x2="60"  y2="380" stroke="#000" stroke-width="2"/>
+      <line x1="155" y1="329" x2="155" y2="380" stroke="#000" stroke-width="2"/>
+      <line x1="250" y1="329" x2="250" y2="380" stroke="#000" stroke-width="2"/>
+      <line x1="345" y1="329" x2="345" y2="380" stroke="#000" stroke-width="2"/>
+      <line x1="440" y1="329" x2="440" y2="380" stroke="#000" stroke-width="2"/>
+      <line x1="60"  y1="380" x2="440" y2="380" stroke="#000" stroke-width="2"/>
+      <line x1="250" y1="380" x2="250" y2="430" stroke="#000" stroke-width="2" marker-end="url(#ah)"/>
+
+      <!-- Logout -->
+      <rect x="190" y="430" width="120" height="34" fill="#5499C7" stroke="#1F618D" stroke-width="2"/>
+      <text x="250" y="452" text-anchor="middle" font-family="Arial" font-size="13" fill="#fff">Logout</text>
+      <line x1="250" y1="464" x2="250" y2="500" stroke="#000" stroke-width="2" marker-end="url(#ah)"/>
+
+      <!-- End -->
+      <circle cx="250" cy="525" r="24" fill="#fff" stroke="#1F618D" stroke-width="2"/>
+      <circle cx="250" cy="525" r="14" fill="#1F618D"/>
+      <text x="250" y="529" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff" font-weight="bold">END</text>
+
+      <defs>
+        <marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+        </marker>
+      </defs>
+    </svg>
+    <div class="figure-caption">Figure 5.3: Activity Diagram</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>12</span></div>
+</div>
+
+<!-- ============== CHAPTER 5 - DFD ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h2>5.5 Functional and Behavioural Modelling</h2>
+  <h3>&#10070; Data Flow Diagram</h3>
+
+  <div class="figure">
+    <svg width="540" height="540" viewBox="0 0 540 540" xmlns="http://www.w3.org/2000/svg">
+      <!-- Customer -->
+      <circle cx="80" cy="100" r="55" fill="#5DADE2" stroke="#1F618D" stroke-width="2"/>
+      <text x="80" y="105" text-anchor="middle" font-family="Arial" font-size="14" fill="#fff" font-weight="bold">Customer</text>
+      <!-- Login process -->
+      <rect x="200" y="80" width="120" height="40" fill="#85C1E9" stroke="#1F618D" stroke-width="2"/>
+      <text x="260" y="105" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Login</text>
+      <!-- Admin -->
+      <rect x="400" y="80" width="120" height="40" fill="#5499C7" stroke="#1F618D" stroke-width="2"/>
+      <text x="460" y="105" text-anchor="middle" font-family="Arial" font-size="13" fill="#fff" font-weight="bold">Admin</text>
+      <line x1="135" y1="100" x2="200" y2="100" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+      <text x="155" y="92" font-family="Arial" font-size="10">Login</text>
+      <line x1="320" y1="100" x2="400" y2="100" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+      <text x="345" y="92" font-family="Arial" font-size="10">Request</text>
+      <line x1="200" y1="115" x2="135" y2="115" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+      <text x="153" y="128" font-family="Arial" font-size="10">Response</text>
+      <line x1="400" y1="115" x2="320" y2="115" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+      <text x="345" y="128" font-family="Arial" font-size="10">Response</text>
+
+      <!-- Browse Products -->
+      <rect x="200" y="170" width="160" height="40" fill="#85C1E9" stroke="#1F618D" stroke-width="2"/>
+      <text x="280" y="195" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Browse Products</text>
+      <line x1="80" y1="155" x2="80" y2="190" stroke="#000" stroke-width="1.5"/>
+      <line x1="80" y1="190" x2="200" y2="190" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+      <line x1="360" y1="190" x2="480" y2="190" stroke="#000" stroke-width="1.5"/>
+      <text x="385" y="183" font-family="Arial" font-size="10">Item Master</text>
+      <line x1="480" y1="180" x2="480" y2="200" stroke="#000" stroke-width="1.5"/>
+      <line x1="475" y1="180" x2="485" y2="180" stroke="#000" stroke-width="1.5"/>
+      <line x1="475" y1="200" x2="485" y2="200" stroke="#000" stroke-width="1.5"/>
+
+      <!-- Manage Cart -->
+      <rect x="200" y="240" width="160" height="40" fill="#85C1E9" stroke="#1F618D" stroke-width="2"/>
+      <text x="280" y="265" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Manage Cart</text>
+      <line x1="280" y1="210" x2="280" y2="240" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+
+      <!-- Place Order -->
+      <rect x="200" y="310" width="160" height="40" fill="#85C1E9" stroke="#1F618D" stroke-width="2"/>
+      <text x="280" y="335" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Place Order</text>
+      <line x1="280" y1="280" x2="280" y2="310" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+      <line x1="360" y1="330" x2="480" y2="330" stroke="#000" stroke-width="1.5"/>
+      <text x="385" y="323" font-family="Arial" font-size="10">Order Master</text>
+      <line x1="480" y1="320" x2="480" y2="340" stroke="#000" stroke-width="1.5"/>
+      <line x1="475" y1="320" x2="485" y2="320" stroke="#000" stroke-width="1.5"/>
+      <line x1="475" y1="340" x2="485" y2="340" stroke="#000" stroke-width="1.5"/>
+
+      <!-- Payment -->
+      <rect x="200" y="380" width="160" height="40" fill="#85C1E9" stroke="#1F618D" stroke-width="2"/>
+      <text x="280" y="405" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Payment</text>
+      <line x1="280" y1="350" x2="280" y2="380" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+
+      <!-- Generate Report -->
+      <rect x="200" y="450" width="160" height="40" fill="#85C1E9" stroke="#1F618D" stroke-width="2"/>
+      <text x="280" y="475" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold">Generate Report</text>
+      <line x1="280" y1="420" x2="280" y2="450" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+      <line x1="360" y1="470" x2="480" y2="470" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+      <text x="395" y="463" font-family="Arial" font-size="10">Sales Data</text>
+      <line x1="60" y1="155" x2="60" y2="500" stroke="#000" stroke-width="1.5"/>
+      <line x1="60" y1="500" x2="200" y2="470" stroke="#000" stroke-width="1.5" marker-end="url(#ah2)"/>
+      <text x="80" y="495" font-family="Arial" font-size="10">View Orders</text>
+
+      <defs>
+        <marker id="ah2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+        </marker>
+      </defs>
+    </svg>
+    <div class="figure-caption">Figure 5.4: DFD Diagram</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>13</span></div>
+</div>
+
+<!-- ============== CHAPTER 6 - DB Schema ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">6. SYSTEM DESIGN</h1>
+
+  <h2>6.1 Database Schema Design</h2>
+
+  <h4>1. user_registration Table</h4>
+  <table class="plain">
+    <tr><th>Column Name</th><th>Data Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>INT (PK, AUTO_INCREMENT)</td><td>Unique user ID</td></tr>
+    <tr><td>username</td><td>VARCHAR(100)</td><td>Customer&rsquo;s login name</td></tr>
+    <tr><td>email</td><td>VARCHAR(100)</td><td>Customer&rsquo;s email address</td></tr>
+    <tr><td>password</td><td>VARCHAR(225)</td><td>Hashed user password</td></tr>
+    <tr><td>address</td><td>VARCHAR(255)</td><td>Shipping address</td></tr>
+    <tr><td>created_at</td><td>DATETIME</td><td>Account creation date</td></tr>
+  </table>
+  <div class="figure-caption" style="text-align:center;">Table 6.1: user_registration</div>
+
+  <h4>2. item_type Table</h4>
+  <table class="plain">
+    <tr><th>Column Name</th><th>Data Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>INT (PK, AUTO_INCREMENT)</td><td>Unique category ID</td></tr>
+    <tr><td>name</td><td>VARCHAR(100)</td><td>Category name (e.g. Books, Pens)</td></tr>
+    <tr><td>isactive</td><td>TINYINT(1)</td><td>1 = active, 0 = deleted</td></tr>
+  </table>
+  <div class="figure-caption" style="text-align:center;">Table 6.2: item_type</div>
+
+  <h4>3. item_master Table</h4>
+  <table class="plain">
+    <tr><th>Column Name</th><th>Data Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>INT (PK, AUTO_INCREMENT)</td><td>Unique product ID</td></tr>
+    <tr><td>itemtypeid</td><td>INT (FK)</td><td>Foreign key &rarr; item_type.id</td></tr>
+    <tr><td>itemname</td><td>VARCHAR(150)</td><td>Product name</td></tr>
+    <tr><td>description</td><td>TEXT</td><td>Product description</td></tr>
+    <tr><td>unitprice</td><td>DECIMAL(10,2)</td><td>Price per unit</td></tr>
+    <tr><td>quantity</td><td>INT</td><td>Stock quantity</td></tr>
+    <tr><td>image</td><td>VARCHAR(255)</td><td>Product image filename</td></tr>
+    <tr><td>isactive</td><td>TINYINT(1)</td><td>Active flag</td></tr>
+  </table>
+  <div class="figure-caption" style="text-align:center;">Table 6.3: item_master</div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>14</span></div>
+</div>
+
+<!-- ============== CHAPTER 6 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h4>4. order_master Table</h4>
+  <table class="plain">
+    <tr><th>Column Name</th><th>Data Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>INT (PK, AUTO_INCREMENT)</td><td>Unique order ID</td></tr>
+    <tr><td>userid</td><td>INT (FK)</td><td>Foreign key &rarr; user_registration.id</td></tr>
+    <tr><td>orderdate</td><td>DATETIME</td><td>Date and time the order was placed</td></tr>
+    <tr><td>totalamount</td><td>DECIMAL(10,2)</td><td>Total order amount</td></tr>
+    <tr><td>status</td><td>VARCHAR(30)</td><td>Pending / Accepted / Delivered</td></tr>
+    <tr><td>address</td><td>VARCHAR(255)</td><td>Shipping address for this order</td></tr>
+  </table>
+  <div class="figure-caption" style="text-align:center;">Table 6.4: order_master</div>
+
+  <h4>5. order_master_item Table</h4>
+  <table class="plain">
+    <tr><th>Column Name</th><th>Data Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>INT (PK, AUTO_INCREMENT)</td><td>Unique order-item ID</td></tr>
+    <tr><td>orderid</td><td>INT (FK)</td><td>Foreign key &rarr; order_master.id</td></tr>
+    <tr><td>itemid</td><td>INT (FK)</td><td>Foreign key &rarr; item_master.id</td></tr>
+    <tr><td>quantity</td><td>INT</td><td>Quantity of this item ordered</td></tr>
+    <tr><td>unitprice</td><td>DECIMAL(10,2)</td><td>Price per unit at order time</td></tr>
+  </table>
+  <div class="figure-caption" style="text-align:center;">Table 6.5: order_master_item</div>
+
+  <h4>6. contact_messages Table</h4>
+  <table class="plain">
+    <tr><th>Column Name</th><th>Data Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>INT (PK, AUTO_INCREMENT)</td><td>Unique message ID</td></tr>
+    <tr><td>name</td><td>VARCHAR(100)</td><td>Sender name</td></tr>
+    <tr><td>email</td><td>VARCHAR(100)</td><td>Sender email</td></tr>
+    <tr><td>message</td><td>TEXT</td><td>Message body</td></tr>
+    <tr><td>submitted_at</td><td>DATETIME</td><td>Time of submission</td></tr>
+    <tr><td>status</td><td>VARCHAR(20)</td><td>Read / Unread</td></tr>
+  </table>
+  <div class="figure-caption" style="text-align:center;">Table 6.6: contact_messages</div>
+
+  <h4>7. admin Table</h4>
+  <table class="plain">
+    <tr><th>Column Name</th><th>Data Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>INT (PK, AUTO_INCREMENT)</td><td>Unique admin ID</td></tr>
+    <tr><td>username</td><td>VARCHAR(50)</td><td>Admin username</td></tr>
+    <tr><td>password</td><td>VARCHAR(225)</td><td>Admin password</td></tr>
+  </table>
+  <div class="figure-caption" style="text-align:center;">Table 6.7: admin</div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>15</span></div>
+</div>
+
+<!-- ============== CHAPTER 7 - Implementation ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">7. IMPLEMENTATION</h1>
+
+  <h2>7.1 Implementation View</h2>
+
+  <p>This section presents screenshots of the Zay Shop application illustrating the
+  customer-facing storefront and the administrator back-office. Replace each placeholder below
+  with a screenshot of the corresponding page from your running application.</p>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Home Page</b> &mdash; index.php showing the hero banner, categories and featured products ]</div>
+    <div class="figure-caption">Figure 7.1: Home Page</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Login &amp; Registration Page</b> &mdash; login-register.php ]</div>
+    <div class="figure-caption">Figure 7.2: Login / Register Page</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Shop / Product Listing Page</b> &mdash; shop.html / book.php ]</div>
+    <div class="figure-caption">Figure 7.3: Product Listing Page</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>16</span></div>
+</div>
+
+<!-- ============== CHAPTER 7 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Product Detail Page</b> &mdash; book_detail.php ]</div>
+    <div class="figure-caption">Figure 7.4: Product Detail Page</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Shopping Cart Page</b> &mdash; cart.php ]</div>
+    <div class="figure-caption">Figure 7.5: Shopping Cart Page</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Checkout Page</b> &mdash; checkout.php ]</div>
+    <div class="figure-caption">Figure 7.6: Checkout Page</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Payment Page</b> &mdash; payment.php ]</div>
+    <div class="figure-caption">Figure 7.7: Payment Page</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>17</span></div>
+</div>
+
+<!-- ============== CHAPTER 7 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>My Account / Order History Page</b> &mdash; my_account.php / view_order.php ]</div>
+    <div class="figure-caption">Figure 7.8: My Account / Order History</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Contact Page</b> &mdash; contact.php ]</div>
+    <div class="figure-caption">Figure 7.9: Contact Page</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Admin Login Page</b> &mdash; admin/admin/login.php ]</div>
+    <div class="figure-caption">Figure 7.10: Admin Login Page</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Admin Dashboard</b> &mdash; admin/admin/dashboard.php ]</div>
+    <div class="figure-caption">Figure 7.11: Admin Dashboard</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>18</span></div>
+</div>
+
+<!-- ============== CHAPTER 7 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Admin Item Type / Category Management</b> &mdash; admin/admin/item_type.php ]</div>
+    <div class="figure-caption">Figure 7.12: Admin &mdash; Manage Categories</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Admin Item Master / Product Management</b> &mdash; admin/admin/item_master.php ]</div>
+    <div class="figure-caption">Figure 7.13: Admin &mdash; Manage Products</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Admin Order List</b> &mdash; admin/admin/order_list.php ]</div>
+    <div class="figure-caption">Figure 7.14: Admin &mdash; Order List</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Admin Sales Report</b> &mdash; admin/admin/sales_report.php ]</div>
+    <div class="figure-caption">Figure 7.15: Admin &mdash; Sales Report</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>19</span></div>
+</div>
+
+<!-- ============== CHAPTER 7 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Admin User List Page</b> &mdash; admin/admin/user_list.php ]</div>
+    <div class="figure-caption">Figure 7.16: Admin &mdash; Registered Users</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Admin Contact Messages Page</b> &mdash; admin/admin/admin_view_messages.php ]</div>
+    <div class="figure-caption">Figure 7.17: Admin &mdash; Contact Messages</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">[ Insert screenshot of <b>Admin Visitor Statistics Page</b> &mdash; admin/admin/visitors.php ]</div>
+    <div class="figure-caption">Figure 7.18: Admin &mdash; Visitors</div>
+  </div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>20</span></div>
+</div>
+
+<!-- ============== CHAPTER 8 - Testing ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">8. TESTING</h1>
+
+  <h2>8.1 Testing</h2>
+  <p>The Zay Shop project underwent different levels of testing to ensure the system operates
+  smoothly and reliably. Unit testing was performed to check individual components such as
+  login validation, product display, cart calculation, and order placement. Integration testing
+  was conducted to ensure that different modules &mdash; the catalogue, cart, checkout,
+  payment, and order management &mdash; work together without errors. System testing was
+  carried out to verify the entire application against the project requirements. User acceptance
+  testing (UAT) was done by allowing sample users (administrator and customer) to interact
+  with the system and confirm that it is user-friendly and meets expectations. Bugs identified
+  during testing were fixed immediately to ensure high reliability and performance.</p>
+
+  <h3>&#10070; Types of Testing</h3>
+  <ol>
+    <li><b>Unit Testing</b>
+      <ul><li>Each individual module &mdash; login, product CRUD, cart, checkout, payment,
+      and order processing &mdash; was tested separately to ensure correct
+      functionality.</li></ul>
+    </li>
+    <li><b>Integration Testing</b>
+      <ul><li>After unit testing, all modules were integrated and tested together to verify
+      the flow of data between the storefront, the cart, the database, and the admin
+      panel.</li></ul>
+    </li>
+    <li><b>System Testing</b>
+      <ul><li>The complete Zay Shop application was tested end-to-end to verify that the
+      system meets the specified requirements and works as expected from registration to
+      order delivery.</li></ul>
+    </li>
+    <li><b>User Acceptance Testing (UAT)</b>
+      <ul><li>Real users (administrator and customer) tested the system to validate whether
+      it meets their needs and is ready for actual deployment.</li></ul>
+    </li>
+    <li><b>Regression Testing</b>
+      <ul><li>After fixing identified issues, regression testing was performed to make sure
+      that the new changes did not break existing functionality.</li></ul>
+    </li>
+    <li><b>Performance Testing</b>
+      <ul><li>The system&rsquo;s performance was tested to ensure that it can handle multiple
+      concurrent customer logins, cart operations, and report generation without slowing
+      down.</li></ul>
+    </li>
+  </ol>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>21</span></div>
+</div>
+
+<!-- ============== CHAPTER 8 cont. ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h3>&#10070; Levels of Software Testing</h3>
+  <ol>
+    <li><b>Unit Testing</b>
+      <ul><li>At this level, individual components such as the login module, product
+      management, cart calculation, and report functions were tested independently to ensure
+      each works correctly.</li></ul>
+    </li>
+    <li><b>Integration Testing</b>
+      <ul><li>This level tested the interaction between different modules &mdash; for example,
+      how the cart module connects with the checkout and payment modules &mdash; making
+      sure data flows properly.</li></ul>
+    </li>
+    <li><b>System Testing</b>
+      <ul><li>The complete Zay Shop system was tested as a whole to verify that all
+      requirements were met and that the system performed all functionalities such as
+      catalogue browsing, order placement, payment, and report generation correctly.</li></ul>
+    </li>
+    <li><b>Acceptance Testing</b>
+      <ul><li>At this final level, end-users (administrator and customer) tested the system in
+      a real environment to ensure that it met business needs and was ready for
+      deployment.</li></ul>
+    </li>
+  </ol>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>22</span></div>
+</div>
+
+<!-- ============== CHAPTER 8 - Test Cases ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h2>8.2 Test Cases</h2>
+
+  <table class="plain small">
+    <tr>
+      <th>Test Case ID</th>
+      <th>Test Scenario</th>
+      <th>Test Steps</th>
+      <th>Expected Result</th>
+      <th>Actual Result</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <td>TC01</td>
+      <td>User Registration</td>
+      <td>Fill the registration form with valid details and click Submit</td>
+      <td>Account is created and user is redirected to the login page</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC02</td>
+      <td>User Login</td>
+      <td>Enter valid username and password</td>
+      <td>Home page opens with logged-in session</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC03</td>
+      <td>Invalid Login</td>
+      <td>Enter incorrect username or password</td>
+      <td>Error message is displayed</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC04</td>
+      <td>Browse Products</td>
+      <td>Click on a category from the navbar</td>
+      <td>Products of that category are listed</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC05</td>
+      <td>Add to Cart</td>
+      <td>Click &ldquo;Add to Cart&rdquo; on a product</td>
+      <td>Item is added and cart count is updated</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC06</td>
+      <td>Update Cart Quantity</td>
+      <td>Change quantity in cart and click Update</td>
+      <td>Cart total is recalculated correctly</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC07</td>
+      <td>Place Order</td>
+      <td>Proceed to checkout, enter address, and confirm order</td>
+      <td>Order is saved and order ID is generated</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC08</td>
+      <td>Make Payment</td>
+      <td>Complete payment on the payment page</td>
+      <td>Payment is recorded and order status is updated</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC09</td>
+      <td>View Order History</td>
+      <td>Open My Account &gt; Orders</td>
+      <td>List of previous orders is displayed</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC10</td>
+      <td>Admin Add Product</td>
+      <td>Fill product form in admin panel and submit</td>
+      <td>Product is added to item_master and visible on storefront</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC11</td>
+      <td>Admin Sales Report</td>
+      <td>Click &ldquo;Generate Report&rdquo; on the sales report page</td>
+      <td>Sales chart and totals are displayed</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC12</td>
+      <td>Logout</td>
+      <td>Click on the logout button</td>
+      <td>Session is destroyed and user is redirected to login</td>
+      <td>As Expected</td>
+      <td>Pass</td>
+    </tr>
+  </table>
+  <div class="figure-caption" style="text-align:center;">Table 8.1: Test Cases</div>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>23</span></div>
+</div>
+
+<!-- ============== CHAPTER 9 - Conclusion ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">9. CONCLUSION</h1>
+  <p>The Zay Shop project successfully digitises the buying and selling experience of a small
+  to medium-sized retail business by providing an efficient online platform for product
+  browsing, cart management, order placement, payment, and post-sales tracking. On the
+  back-office side, it gives administrators a powerful set of tools for product and category
+  management, order processing, sales reporting, contact-message handling, and visitor analytics.
+  The system ensures ease of use through a clean, responsive, Bootstrap-based interface and
+  simplifies day-to-day operations for the store owner. Testing was conducted at multiple levels
+  to ensure the reliability, functionality, and performance of the system. Overall, the system
+  meets the intended objectives of improving sales reach, reducing manual work, and increasing
+  customer satisfaction. Future enhancements can make the platform even more robust by
+  adding live order tracking, integration with real payment gateways, and a mobile application.
+  Thus, Zay Shop offers a solid foundation for the digital management of an online retail
+  business.</p>
+
+  <h2>9.1 Future Enhancement</h2>
+  <ul>
+    <li><b>Mobile Application Development:</b> Build a dedicated Android and iOS app so
+    customers can browse products, place orders, and track deliveries from anywhere.</li>
+    <li><b>Real Payment Gateway Integration:</b> Replace the simulated payment with secure
+    integration of Razorpay, Stripe, PayPal, UPI, and digital wallets to enable smooth
+    real-money checkout.</li>
+    <li><b>AI-Based Product Recommendations:</b> Use the customer&rsquo;s purchase history and
+    browsing behaviour to recommend personalised products, increasing customer engagement
+    and sales.</li>
+    <li><b>Real-Time Order Tracking:</b> Implement live shipment tracking with status updates
+    (Packed, Shipped, Out for Delivery, Delivered) integrated with a logistics partner&rsquo;s
+    API.</li>
+    <li><b>Customer Reviews and Rating System:</b> Add product-level reviews and ratings to
+    help customers make informed purchase decisions and to build trust in the brand.</li>
+    <li><b>Advanced Analytics Dashboard:</b> Build an enhanced dashboard for the administrator
+    to analyse sales trends, peak shopping hours, popular products, and inventory turnover.</li>
+    <li><b>Multi-Vendor Marketplace:</b> Extend the platform to allow multiple sellers to list
+    and sell their products through Zay Shop, creating a marketplace.</li>
+    <li><b>Email and SMS Notifications:</b> Send automated alerts to customers on order
+    confirmation, dispatch, and delivery, and to admins on every new order.</li>
+    <li><b>Wishlist and Coupon System:</b> Allow customers to save products to a wishlist and
+    apply discount coupons during checkout to drive repeat purchases.</li>
+  </ul>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>24</span></div>
+</div>
+
+<!-- ============== CHAPTER 10 - References ============== -->
+<div class="page">
+  <div class="hdr"><span>Zay Shop</span><span>226370316019</span></div>
+
+  <h1 class="chapter">10. REFERENCES</h1>
+
+  <ul style="font-size:13pt; line-height:2;">
+    <li><a href="https://www.geeksforgeeks.org">https://www.geeksforgeeks.org</a></li>
+    <li><a href="https://www.w3schools.com">https://www.w3schools.com</a></li>
+    <li><a href="https://www.php.net/manual/en/">https://www.php.net/manual/en/</a></li>
+    <li><a href="https://dev.mysql.com/doc/">https://dev.mysql.com/doc/</a></li>
+    <li><a href="https://getbootstrap.com/docs/">https://getbootstrap.com/docs/</a></li>
+    <li><a href="https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-uml/">https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-uml/</a></li>
+    <li><a href="https://stackoverflow.com/">https://stackoverflow.com/</a></li>
+    <li><a href="https://www.tutorialspoint.com/web_development_tutorials.htm">https://www.tutorialspoint.com/web_development_tutorials.htm</a></li>
+    <li><a href="https://templatemo.com/tm-559-zay-shop">https://templatemo.com/tm-559-zay-shop</a></li>
+  </ul>
+
+  <div class="ftr"><span>NGPP(IT)</span><span>25</span></div>
+</div>
+
+</body>
+</html>
